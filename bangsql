@@ -1,0 +1,26 @@
+-- tạo db
+create database OfficeDB;
+use OfficeDB;
+
+-- tao bang van phong
+CREATE TABLE MatBang (
+    maMB VARCHAR(20) PRIMARY KEY,
+    dienTich DECIMAL(10,2) NOT NULL CHECK (dienTich > 20),
+    trangThai ENUM('Trống','Hạ tầng','Đầy đủ') NOT NULL,
+    tang INT NOT NULL CHECK (tang BETWEEN 1 AND 15),
+    loaiVanPhong ENUM('Văn phòng chia sẻ','Văn phòng trọn gói') NOT NULL,
+    giaChoThue DECIMAL(15,2) NOT NULL CHECK (giaChoThue > 1000000),
+    ngayBatDau DATE NOT NULL,
+    ngayKetThuc DATE
+);
+
+-- du lieu mau
+INSERT INTO MatBang (maMB, dienTich, trangThai, tang, loaiVanPhong, giaChoThue, ngayBatDau, ngayKetThuc)
+VALUES
+('MB001', 35.50, 'Trống', 15, 'Văn phòng chia sẻ', 5000000, '2025-01-01', '2025-12-31'),
+('MB002', 45.00, 'Đầy đủ', 15, 'Văn phòng trọn gói', 8000000, '2025-02-01', '2025-11-30'),
+('MB003', 60.75, 'Hạ tầng', 15, 'Văn phòng chia sẻ', 12000000, '2025-03-15', NULL),
+('MB004', 80.20, 'Trống', 15, 'Văn phòng trọn gói', 15000000, '2025-04-01', '2026-04-01'),
+('MB005', 25.00, 'Đầy đủ', 15, 'Văn phòng chia sẻ', 3000000, '2025-05-10', '2025-10-10');
+
+select * from MatBang;
